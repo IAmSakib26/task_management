@@ -1,66 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📌 Project Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📖 Overview
 
-## About Laravel
+This project is a simple **Project Management System** built with authentication and role-based access. It allows users to register as either a **Project Manager** or an **Employee**, and interact with projects and tasks based on their role.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🔐 Authentication Flow
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Users must **register** by selecting a role:
 
-## Learning Laravel
+   * Project Manager
+   * Employee
+2. After registration, users can **log in** using their credentials.
+3. Upon successful login, users are redirected to the **Dashboard**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 👥 User Roles & Permissions
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🧑‍💼 Project Manager
 
-## Laravel Sponsors
+* Can create and manage **projects**
+* Can **assign employees** to projects
+* Can view **all tasks** related to their projects
+* Dashboard shows:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+  * Total Projects
+  * Completed Tasks
+  * In Progress Tasks
+  * Pending Tasks
+* Can view tasks submitted by team members
+* Can only update/delete tasks **created by themselves**
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 👨‍💻 Employee
 
-## Contributing
+* Can view only **assigned tasks**
+* Can **update or delete** their own tasks
+* Cannot access project creation or management
+* Dashboard shows:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+  * Task counts based on **their own assignments and submissions**
+* Has restricted navigation (no access to project section)
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 📊 Dashboard Features
 
-## Security Vulnerabilities
+After login, users see a dashboard with **4 summary cards**:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* Total Items (Projects or Tasks depending on role)
+* Completed Tasks
+* In Progress Tasks
+* Pending Tasks
 
-## License
+> The data displayed is **role-based**:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+* Project Managers see data across their projects
+* Employees see only their personal task data
+
+---
+
+## 🧭 Navigation Menu
+
+### Project Manager Navigation
+
+* Dashboard
+* Tasks
+* Projects
+* Logout
+
+### Employee Navigation
+
+* Dashboard
+* Tasks
+* Logout
+
+---
+
+## 📋 Task Management
+
+### Employees:
+
+* Can view **only their own tasks**
+* Can:
+
+  * Update tasks
+  * Delete tasks
+
+### Project Managers:
+
+* Can view **all tasks** within their projects
+* Includes both:
+
+  * Their own tasks
+  * Team members’ tasks
+* Cannot modify tasks that are **not created by them**
+
+---
+
+## 📁 Project Management
+
+* Only **Project Managers** can:
+
+  * Create new projects
+  * Assign employees to projects
+
+---
+
+## 🔄 Workflow Summary
+
+1. User registers (select role)
+2. User logs in
+3. Redirect to dashboard
+4. Role-based access is applied:
+
+   * Project Manager → full access
+   * Employee → limited access
+5. Tasks and projects are managed based on permissions
+
+---
+
+## ✅ Key Features
+
+* Role-based authentication
+* Project and task management
+* Dynamic dashboard statistics
+* Access control for actions (create, update, delete)
+* Clean separation between manager and employee capabilities
+
+---
+
+## 🚀 Future Improvements (Optional Ideas)
+
+* Add task comments or discussions
+* Email notifications for assignments
+* File attachments for tasks
+* Role-based middleware optimization
+* UI/UX enhancements
+
+---
+
+## 🛠️ Tech Stack (Example)
+
+* Backend: Laravel
+* Frontend: Blade / HTML / CSS / JavaScript
+* Database: MySQL
+
+---
+
+## 📌 Conclusion
+
+This system provides a structured way to manage projects and tasks with clear role separation. It ensures that **Project Managers control the workflow**, while **Employees focus on task execution**, making collaboration organized and efficient.
